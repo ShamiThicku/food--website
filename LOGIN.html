@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>LOGIN</title>
+    <link rel="stylesheet" href="style2.css">
+    <link rel="icon" href="FD-LOGO.png" type="image/xicon">
+<script src="jqurey.js"></script>
+</head>
+<body>
+
+<div class="container">
+    <div class="card">
+        <h1>LOGIN</h1>
+        <input type="email" class="email" placeholder="Email">
+        <input type="password" class="password" placeholder="Password">
+        <center><button class="loginBtn">LOGIN</button></center><br>
+        <p>Don't have account? <a href="SIGNUP.html">Signup</a></p>
+    </div>
+</div>
+
+<script>
+$(document).ready(function () {
+
+    $(".loginBtn").click(function () {
+
+        let email = $(".email").val();
+        let password = $(".password").val();
+
+        if (
+            email === localStorage.getItem("userEmail") &&
+            password === localStorage.getItem("userPassword")
+        ) {
+            alert("Login Successful");
+            window.location.href = "FOOD HUB.html";
+        } else {
+            alert("Invalid Email or Password");
+        }
+
+    });
+
+});
+</script>
+
+</body>
+</html>

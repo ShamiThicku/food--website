@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FOOD HUB DELIVERY</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="FD-LOGO.png" type="image/xicon">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+</head>
+
+<body>
+
+<nav>
+  <img class="logo" src="FD-LOGO.png" height="80" width="160">
+
+  <div class="navbar">
+    <a href="#home">Home</a>
+    <a href="#menu">Food Menu</a>
+    <a href="#about">About Us</a>
+    <a href="#contact">Contact</a>
+  </div>
+
+</div>
+  <a href="LOGIN.html">
+  <button class="nav-btn">LOGIN / SIGNUP</button>
+    </a>
+</nav>
+
+<div>
+<section id="home" class="hero">
+  <div class="search-wrapper">
+    <div class="location">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-search" viewBox="0 0 16 16">
+  <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
+</svg> <input type="text" placeholder="Search Food">
+    </div>
+
+    <div class="location">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-geo-alt" viewBox="0 0 16 16">
+  <path d="M12.166 8.94c-.524 1.062-1.234 2.12-1.96 3.07A32 32 0 0 1 8 14.58a32 32 0 0 1-2.206-2.57c-.726-.95-1.436-2.008-1.96-3.07C3.304 7.867 3 6.862 3 6a5 5 0 0 1 10 0c0 .862-.305 1.867-.834 2.94M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10"/>
+  <path d="M8 8a2 2 0 1 1 0-4 2 2 0 0 1 0 4m0 1a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/>
+</svg><input type="text" placeholder="Enter Location">
+    </div>
+    <div id="toast"></div>
+
+    
+  </div>
+</section>
+</div>
+
+<img class="banner" src="ban.png" height="400" width="750">
+
+<section class="actions">
+  <a href="cart.html">
+  <button  class="btn">VIEW CART<span id="cartCount">0</span></button></a>
+  <a href="ORDER.html">
+  <button onclick="payment()" class="btn">VIEW ORDER</button></a>
+  <a href="payment.html">
+  <button onclick="order()" class="btn">VIEW PAYMENT</button></a>
+</section><br><br>
+
+
+<section id="menu" class="page-section">
+  <h1>Our Food Menu </h1>
+  <div id="foodMenu" class="food-container"></div>
+
+</section>
+
+<section id="about" class="page-section">
+  <h1>About Us</h1><br>
+  <h4>Food delivery is a convenient service that allows customers to order their favorite meals from nearby restaurants using a website or mobile app and have them delivered directly to their doorstep. Users can browse menus, select items, add them to the cart, and place orders easily with different payment options such as cash on delivery, UPI, or cards. The food is prepared fresh by the restaurant and picked up by a delivery partner who ensures quick and safe delivery. This system saves time, offers a wide variety of food choices, and provides a comfortable dining experience at home.
+</h4><br>
+  <p><b>We deliver tasty food to your doorstep</b> </p>
+</section>
+
+  <section id="contact" class="page-section">
+  <h1>Contact</h1>
+  <p>Email : foodhub@gmail.com</p><br><br><br><br><br>
+
+  <div class="boot">
+
+    <div class="social-item insta">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-instagram" viewBox="0 0 16 16">
+        <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/>
+      </svg>
+      <p>food_hub</p>
+    </div>
+
+    <div class="social-item face">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-facebook" viewBox="0 0 16 16">
+        <path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951"/>
+      </svg>
+      <p>Food hub</p>
+    </div>
+
+    <div class="social-item whats">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-whatsapp" viewBox="0 0 16 16">
+        <path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"/>
+      </svg>
+      <p>8854565440</p>
+    </div>
+
+  </div>
+</section>
+
+<script>
+
+
+ let foods=[
+  {name:"Chicken Biryani",price:220,img:"https://i.pinimg.com/736x/6b/eb/00/6beb002949a32755ae241b13f067f5c8.jpg"},
+
+  {name:"Pizza",price:180,img:"https://i.pinimg.com/736x/93/50/c0/9350c0f6116de6745968b8d92d26ef4e.jpg"},
+
+  {name:"Burger",price:120,img:"https://i.pinimg.com/736x/ef/d1/ab/efd1ab4b55f460cd93a174e139a0da96.jpg"},
+
+  {name:"Shawarma",price:140,img:"https://i.pinimg.com/736x/aa/b4/05/aab405978209f8ecb717da319268224f.jpg"},
+
+  {name:"Fried Rice",price:150,img:"https://i.pinimg.com/736x/68/22/d8/6822d8fe205384788117293f957dd416.jpg"},
+
+  {name:"Noodles",price:130,img:"https://i.pinimg.com/1200x/c8/8f/87/c88f879c43132a502ef554ad509bbee1.jpg"},
+
+  {name:"Chicken 65",price:170,img:"https://i.pinimg.com/1200x/9f/9a/78/9f9a78e92439ed195a656326c8dc68a4.jpg"},
+
+  {name:"Sandwich",price:90,img:"https://i.pinimg.com/736x/d1/42/af/d142aff39a5ed30cd29cfe0e5f621a2c.jpg"},
+
+  {name:"Fries",price:100,img:"https://i.pinimg.com/736x/51/30/2e/51302ec5fbd95944281940debf39e79b.jpg"},
+
+  {name:"Ice Cream",price:80,img:"https://i.pinimg.com/736x/cb/87/9f/cb879f5164abe0e96109151666134572.jpg"},
+
+  {name:"Dosa", price:70, img:"https://i.pinimg.com/1200x/27/04/b0/2704b0c2fb0e481ec8e410cd0d3f86d9.jpg"},
+
+  {name:"Idli", price:50, img:"https://i.pinimg.com/1200x/66/78/5c/66785c55e2bb1caff6f783eb720a763f.jpg"},
+
+  {name:"Parotta", price:60, img:"https://i.pinimg.com/736x/e1/b2/c1/e1b2c1584e7bca31202d703f308902e6.jpg"},
+
+  {name:"Mutton Curry", price:260, img:"https://i.pinimg.com/1200x/01/62/8b/01628b6fd94c3eab6ac837897cab307c.jpg"},
+
+  {name:"Paneer Butter Masala", price:200, img:"https://i.pinimg.com/1200x/10/21/5f/10215f3e50a42ab56806c96a62c805fe.jpg"},
+
+  {name:"Veg Fried Rice", price:120, img:"https://i.pinimg.com/736x/a3/07/79/a3077919017f6cb5c51449027ad3b406.jpg"},
+
+  {name:"Tandoori Chicken", price:240, img:"https://i.pinimg.com/1200x/44/02/e5/4402e5754a3cc81b299e87b6777f70ee.jpg"},
+
+  {name:"Gulab Jamun", price:60, img:"https://i.pinimg.com/736x/ac/54/20/ac54209d7554a05a8673dd63f378d76a.jpg"},
+
+  {name:"coca cola", price:40, img:"https://i.pinimg.com/736x/d9/90/b4/d990b4e3fafb7073f2ab7241e48aea0b.jpg"},
+
+  {name:"sprit", price:40, img:"https://i.pinimg.com/736x/42/70/aa/4270aae4532dc1e7bd2dacca2843d48b.jpg"},
+
+  {name:"Mountain Dew", price:50, img:"https://i.pinimg.com/736x/f0/ec/af/f0ecaf6b62e04b59d6ac8dde5893bb44.jpg"},
+
+  {name:"Pepsi", price:50, img:"https://i.pinimg.com/736x/6e/83/d2/6e83d249813cf3a7961973729f0bceab.jpg"},
+
+  {name:"Red Bull", price:70, img:"https://i.pinimg.com/1200x/74/91/67/749167da1f3cd8dc85489233ecd7626e.jpg"},
+
+  {name:"Monster", price:80, img:"https://i.pinimg.com/736x/63/e5/ed/63e5ed43b5c5d8414c8747e8d0ef125c.jpg"}
+ ];
+let cartItems = JSON.parse(localStorage.getItem("cartItems")) || [];
+
+function updateCartCount() {
+  let total = cartItems.reduce((sum, item) => sum + item.qty, 0);
+  $("#cartCount").text(total);
+}
+
+function addToCart(index) {
+  let food = foods[index];
+  let existing = cartItems.find(item => item.name === food.name);
+  function showToast(msg){
+  let toast = $("#toast");
+  toast.text(msg);
+  toast.addClass("show");
+
+  setTimeout(()=>{
+    toast.removeClass("show");
+  },2000);
+}
+  if (existing) {
+    existing.qty++;
+  } else {
+    cartItems.push({ ...food, qty: 1 });
+  }
+  localStorage.setItem("cartItems", JSON.stringify(cartItems));
+  updateCartCount();
+  showToast(food.name + " added to cart ");
+
+  let btn = $("#btn-" + index);
+  btn.text("✓ Added").addClass("added");
+  setTimeout(() => { btn.text("Add to Cart").removeClass("added"); }, 1000);
+}
+
+$(document).ready(function(){
+
+  foods.forEach((food,index)=>{
+    $("#foodMenu").append(`
+      <div class="food-card">
+        <img src="${food.img}">
+        <h3>${food.name}</h3>
+        <p>₹ ${food.price}</p>
+        <button onclick="addToCart(${index})">Add to Cart</button>
+      </div>
+    `);
+  });
+
+});
+
+
+</script>
+</body>
+</html>

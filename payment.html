@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment - Food Hub</title>
+  <link rel="icon" href="FD-LOGO.png" type="image/xicon">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(to left, #F6E2B3, #fff3e0, #C2B280, rgb(203,197,178));
+      background-size: 400% 400%;
+      animation: gradientBG 12s ease infinite;
+      font-family: 'Segoe UI', sans-serif;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+    }
+
+    @keyframes gradientBG {
+      0%   { background-position: 0% 50%; }
+      25%  { background-position: 50% 100%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 30px;
+      background: rgba(60, 42, 30, 0.85);
+      backdrop-filter: blur(10px);
+    }
+    .topbar a { color: #fff3e0; text-decoration: none; font-size: 14px; font-weight: 500; }
+    .topbar a:hover { color: #f0a500; }
+    .topbar h2 { color: #fff3e0; font-size: 18px; font-weight: 700; }
+
+    .container {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 20px;
+    }
+
+    .card {
+      background: rgba(195, 214, 178, 0.3);
+      backdrop-filter: blur(40px);
+      -webkit-backdrop-filter: blur(40px);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+      border: 1px solid rgba(255,255,255,0.2);
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: #3c2a1e;
+      margin-bottom: 20px;
+      text-align: center;
+      letter-spacing: 1px;
+    }
+
+    .form-group { display: flex; flex-direction: column; gap: 14px; }
+
+    .form-group label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #3c2a1e;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid rgba(107,62,8,0.3);
+      border-radius: 10px;
+      background: rgba(255,255,255,0.5);
+      font-size: 14px;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    .form-group input:focus {
+      border-color: #6b3e08;
+      background: rgba(255,255,255,0.8);
+    }
+
+    .method-title { font-size: 13px; font-weight: 600; color: #3c2a1e; margin-bottom: 10px; }
+
+    .methods { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+
+    .method-btn {
+      padding: 8px 16px;
+      border: 2px solid rgba(107,62,8,0.3);
+      border-radius: 20px;
+      background: rgba(255,255,255,0.4);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+      color: #3c2a1e;
+    }
+
+    .method-btn:hover, .method-btn.active {
+      background: #6b3e08;
+      color: #fff3e0;
+      border-color: #6b3e08;
+    }
+
+    #upiField, #cardFields { display: none; margin-top: 10px; }
+
+    #upiField input, #cardFields input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid rgba(107,62,8,0.3);
+      border-radius: 10px;
+      background: rgba(255,255,255,0.5);
+      font-size: 14px;
+      outline: none;
+      margin-top: 6px;
+    }
+
+    .card-row { display: flex; gap: 12px; margin-top: 10px; }
+    .card-row > div { flex: 1; }
+
+    .btn-pay {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 30px;
+      background: #6b3e08;
+      color: #fff3e0;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-top: 20px;
+    }
+
+    .btn-pay:hover {
+      background: olive;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+    }
+
+    #successScreen { display: none; text-align: center; padding: 30px 0; }
+    .tick { font-size: 64px; margin-bottom: 16px; }
+    #successScreen h3 { font-size: 22px; color: #3c6b3e; margin-bottom: 8px; }
+    #successScreen p { color: #555; font-size: 14px; margin-bottom: 20px; }
+
+    .btn-home {
+      padding: 11px 28px;
+      border: none;
+      border-radius: 30px;
+      background: #6b3e08;
+      color: #fff3e0;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .btn-home:hover { background: olive; }
+
+    #toast {
+      position: fixed;
+      top: 80px;
+      left: 40%;
+      padding: 12px 22px;
+      border-radius: 25px;
+      font-size: 14px;
+      font-weight: 500;
+      display: none;
+      z-index: 999;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    }
+    .toast-success { background: #3c6b3e; color: #e8f5e9; }
+    .toast-error   { background: #8b1a1a; color: #fdecea; }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="ORDER.html">← Back to Order</a>
+  <h2>Food Hub Delivery</h2>
+  <a href="FOOD HUB.html"> Home</a>
+</div>
+
+<div id="toast"></div>
+
+<div class="container">
+  <div class="card">
+    <h3 class="card-title">PAYMENT DETAILS</h3>
+
+    <div id="paymentForm">
+      <div class="form-group">
+        <div>
+          <label>Full Name</label>
+          <input type="text" id="fullName" placeholder="name">
+        </div>
+        <div>
+          <label>Phone Number</label>
+          <input type="tel" id="phone" placeholder="9876543210" maxlength="10">
+        </div>
+        <div>
+          <label>Delivery Address</label>
+          <input type="text" id="address" placeholder="123, Street, City">
+        </div>
+      </div>
+
+      <div style="margin-top:20px;">
+        <p class="method-title">Payment Method</p>
+        <div class="methods">
+          <button class="method-btn active" onclick="selectMethod('cod', this)"> Cash on Delivery</button>
+          <button class="method-btn" onclick="selectMethod('upi', this)"> UPI</button>
+          <button class="method-btn" onclick="selectMethod('card', this)"> Card</button>
+        </div>
+
+        <div id="upiField">
+          <label style="font-size:13px;font-weight:600;color:#3c2a1e;">UPI ID</label>
+          <input type="text" id="upiId" placeholder="yourname@upi">
+        </div>
+
+        <div id="cardFields">
+          <div>
+            <label style="font-size:13px;font-weight:600;color:#3c2a1e;">Card Number</label>
+            <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+          </div>
+          <div class="card-row">
+            <div>
+              <label style="font-size:13px;font-weight:600;color:#3c2a1e;">Expiry</label>
+              <input type="text" id="expiry" placeholder="MM/YY" maxlength="5">
+            </div>
+            <div>
+              <label style="font-size:13px;font-weight:600;color:#3c2a1e;">CVV</label>
+              <input type="text" id="cvv" placeholder="123" maxlength="3">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-pay" onclick="processPayment()">Pay Now</button>
+    </div>
+
+    <div id="successScreen">
+      <div class="tick">✅</div>
+      <h3>Payment Successful!</h3>
+      <p id="successMsg"></p>
+      <button class="btn-home" onclick="goHome()">Back to Menu</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var selectedMethod = "cod";
+
+function selectMethod(method, btn) {
+  selectedMethod = method;
+  $(".method-btn").removeClass("active");
+  $(btn).addClass("active");
+  $("#upiField").hide();
+  $("#cardFields").hide();
+  if (method === "upi")  $("#upiField").show();
+  if (method === "card") $("#cardFields").show();
+}
+
+function processPayment() {
+  var name    = $("#fullName").val().trim();
+  var phone   = $("#phone").val().trim();
+  var address = $("#address").val().trim();
+
+  if (!name || !phone || !address) {
+    showToast("⚠️ Please fill Name, Phone and Address!", "error");
+    return;
+  }
+
+  if (phone.length !== 10) {
+    showToast("⚠️ Enter a valid 10-digit phone number!", "error");
+    return;
+  }
+
+  if (selectedMethod === "upi") {
+    var upi = $("#upiId").val().trim();
+    if (!upi || !upi.includes("@")) {
+      showToast("⚠️ Enter a valid UPI ID!", "error");
+      return;
+    }
+  }
+
+  if (selectedMethod === "card") {
+    var card   = $("#cardNumber").val().trim();
+    var expiry = $("#expiry").val().trim();
+    var cvv    = $("#cvv").val().trim();
+    if (!card || !expiry || !cvv) {
+      showToast("⚠️ Please fill all card details!", "error");
+      return;
+    }
+  }
+
+  $("#paymentForm").hide();
+  $("#successScreen").show();
+  $("#successMsg").text("Thank you, " + name + "! Your order has been placed successfully. 🎉");
+  localStorage.removeItem("cartItems");
+}
+
+function goHome() {
+  window.location.href = "FOOD HUB.html";
+}
+
+function showToast(message, type) {
+  var toast = $("#toast");
+  toast.removeClass("toast-success toast-error")
+       .addClass(type === "success" ? "toast-success" : "toast-error")
+       .text(message).fadeIn(300);
+  setTimeout(function() { toast.fadeOut(400); }, 2500);
+}
+</script>
+</body>
+</html>

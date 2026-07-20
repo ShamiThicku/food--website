@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Summary - Food Hub</title>
+  <link rel="icon" href="FD-LOGO.png" type="image/xicon">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(to left, rgb(60,100,50), #d3b380, #615942, rgb(120,100,50));
+      background-size: 400% 400%;
+      animation: gradientBG 12s ease infinite;
+      font-family: 'Segoe UI', sans-serif;
+      color: #333;
+    }
+
+    @keyframes gradientBG {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 30px;
+      background: rgba(60, 42, 30, 0.85);
+      backdrop-filter: blur(10px);
+    }
+
+    .topbar a {
+      color: #fff3e0;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .topbar a:hover { color: #f0a500; }
+
+    .topbar h2 {
+      color: #fff3e0;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .container {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      min-height: calc(100vh - 60px);
+      padding: 40px 20px;
+    }
+
+    .card {
+      background: rgba(195, 214, 178, 0.25);
+      backdrop-filter: blur(40px);
+      -webkit-backdrop-filter: blur(40px);
+      border-radius: 20px;
+      padding: 36px 30px;
+      color: #1a1a1a;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+      width: 100%;
+      max-width: 480px;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .card-title {
+      font-size: 22px;
+      font-weight: 800;
+      text-align: center;
+      color: #3c2a1e;
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+    }
+
+    #orderList {
+      list-style: none;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    #orderList li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255,255,255,0.35);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    #orderList li .item-price {
+      font-weight: 700;
+      color: #6b3e08;
+    }
+
+    .empty-msg {
+      text-align: center;
+      color: #555;
+      font-size: 15px;
+      padding: 20px 0;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid rgba(0,0,0,0.1);
+      margin: 16px 0;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 17px;
+      font-weight: 700;
+      color: #3c2a1e;
+      padding: 0 4px;
+    }
+
+    .total-row .amount {
+      font-size: 22px;
+      color: #6b3e08;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .btn-pay {
+      padding: 13px 25px;
+      border: none;
+      border-radius: 30px;
+      background: #6b3e08;
+      color: #fff3e0;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      transition: 0.3s ease;
+      width: 100%;
+    }
+
+    .btn-pay:hover {
+      background: olive;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+      transform: translateY(-2px);
+    }
+
+    .btn-clear {
+      padding: 10px 25px;
+      border: 2px solid rgba(107,62,8,0.5);
+      border-radius: 30px;
+      background: transparent;
+      color: #3c2a1e;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: 0.3s ease;
+      width: 100%;
+    }
+
+    .btn-clear:hover { background: rgba(107,62,8,0.1); }
+
+    #toast {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      padding: 12px 22px;
+      border-radius: 25px;
+      font-size: 14px;
+      font-weight: 500;
+      display: none;
+      z-index: 999;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    }
+
+    .toast-success { background: #3c6b3e; color: #e8f5e9; }
+    .toast-error   { background: #8b1a1a; color: #fdecea; }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="FOOD HUB.html">← Back to Menu</a>
+  <h2>Food Hub Delivery</h2>
+  <a href="payment.html">Payment →</a>
+</div>
+
+<div id="toast"></div>
+
+<div class="container">
+  <div class="card">
+    <h2 class="card-title">ORDER SUMMARY</h2>
+
+    <ul id="orderList"></ul>
+
+    <hr class="divider">
+
+    <div class="total-row">
+      <span>Total</span>
+      <span class="amount">₹<span id="total">0</span></span>
+    </div>
+
+    <div class="btn-group">
+      <button class="btn-pay" onclick="proceedPayment()">Proceed to Payment</button>
+      <button class="btn-clear" onclick="clearCart()">Clear Cart</button>
+    </div>
+  </div>
+</div>
+
+<script>
+function loadOrder() {
+  var cartItems = JSON.parse(localStorage.getItem("cartItems")) || [];
+  var list = $("#orderList");
+  list.empty();
+
+  if (cartItems.length === 0) {
+    list.append('<li class="empty-msg">No items in cart. <a href="FOOD HUB.html">Go to menu →</a></li>');
+    $("#total").text("0");
+    return;
+  }
+
+  var total = 0;
+
+  for (var i = 0; i < cartItems.length; i++) {
+    var item = cartItems[i];
+    var itemTotal = item.price * item.qty;
+    total += itemTotal;
+
+    list.append(
+      '<li>' +
+        '<span>' + item.name + ' x' + item.qty + '</span>' +
+        '<span class="item-price">₹' + itemTotal + '</span>' +
+      '</li>'
+    );
+  }
+
+  $("#total").text(total);
+}
+
+function proceedPayment() {
+  var cartItems = JSON.parse(localStorage.getItem("cartItems")) || [];
+
+  if (cartItems.length === 0) {
+    showToast("⚠️ Your cart is empty! Add items first.", "error");
+    return;
+  }
+
+  var total = 0;
+  for (var i = 0; i < cartItems.length; i++) {
+    total += cartItems[i].price * cartItems[i].qty;
+  }
+
+  showToast("✅ Order confirmed! Total: ₹" + total + ". Redirecting...", "success");
+
+  setTimeout(function () {
+    window.location.href = "payment.html";
+  }, 2000);
+}
+
+function clearCart() {
+  var cartItems = JSON.parse(localStorage.getItem("cartItems")) || [];
+
+  if (cartItems.length === 0) {
+    showToast("⚠️ Cart is already empty!", "error");
+    return;
+  }
+
+  localStorage.removeItem("cartItems");
+  showToast("🗑 Cart cleared!", "success");
+  loadOrder();
+}
+
+function showToast(message, type) {
+  var toast = $("#toast");
+  toast.removeClass("toast-success toast-error")
+       .addClass(type === "success" ? "toast-success" : "toast-error")
+       .text(message)
+       .fadeIn(300);
+
+  setTimeout(function () {
+    toast.fadeOut(400);
+  }, 2500);
+}
+
+$(document).ready(function () {
+  loadOrder();
+});
+</script>
+</body>
+</html>
